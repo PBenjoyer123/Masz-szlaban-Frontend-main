@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Zablokowane pojazdy</title>
+  <link rel="stylesheet" href="/Shared/colors.css" />
+  <link rel="stylesheet" href="/Shared/layout.css" />
+  <link rel="stylesheet" href="/Shared/table.css" />
+</head>
+<body>
+  <div id="layout-header"></div>
+  <div id="layout-sidebar"></div>
+
+  <main class="content">
+    <div class="table-wrapper">
+      <button id="add-car-btn" class="add-btn">Dodaj pojazd</button>
+
+      <div class="table-container">
+        <table class="custom-table">
+          <thead>
+            <tr>
+              <th>Nr rejestracyjny</th>
+              <th>Komentarz</th>
+              <th>Opcje</th>
+            </tr>
+          </thead>
+          <tbody id="car-table-body">
+            <!-- Wiersze -->
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </main>
+
+<div id="add-modal" class="modal hidden">
+  <div class="modal-content">
+    <h3>Dodaj pojazd</h3>
+    <label>Numer rejestracyjny:</label>
+    <input type="text" id="reg-input" placeholder="np. ABC 1234">
+    <label>Komentarz:</label>
+    <input type="text" id="reg-comment-input" placeholder="Powód blokady">
+    <div class="modal-buttons">
+        <button id="save-car">Zapisz</button>
+        <button id="cancel-car">Anuluj</button>
+    </div>
+  </div>
+</div>
+
+<div id="edit-modal" class="modal hidden">
+  <div class="modal-content">
+    <h3>Edytuj pojazd</h3>
+    <label>Numer rejestracyjny:</label>
+    <input type="text" id="edit-reg-input">
+    <label>Komentarz:</label>
+    <input type="text" id="edit-comment-input" placeholder="Powód blokady">
+    <div class="modal-buttons">
+        <button id="save-edit-car">Zapisz</button>
+        <button id="cancel-edit-car">Anuluj</button>
+    </div>
+  </div>
+</div>
+
+<script src="/Shared/table.js"></script>
+<script src="/Shared/shared-layout.js"></script>
+<script src="/CarManage/Deny/deny.js"></script>
+
+</body>
+</html>

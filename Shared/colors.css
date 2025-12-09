@@ -1,0 +1,36 @@
+:root {
+  /* Tło i tekst */
+  --body-bg: #f4f6f8;        /* tło całej strony */
+  --body-text: #333;          /* domyślny kolor tekstu */
+
+  /* Nagłówek */
+  --header-bg: #2c3e50;       /* tło nagłówka */
+  --header-text: #ffffff;     /* kolor tekstu nagłówka */
+  --header-shadow: rgba(0,0,0,0.3); /* cień nagłówka */
+
+  /* Ikony na stronie */
+  --icon-color: #ffffff;
+
+  /* Sidebar */
+  --sidebar-bg: #34495e;      /* tło panelu bocznego */
+  --sidebar-bg-alt: #2f3f50;  /* tło rozwijanego podmenu */
+  --sidebar-text: #ffffff;     /* kolor tekstu w sidebar */
+  --sidebar-border: rgba(255,255,255,0.2); /* linia oddzielająca elementy */
+  --sidebar-hover-shadow: rgba(0,0,0,0.5); /* cień tekstu przy hover */
+  
+  /* Overlay (przyciemnienie tła) */
+  --overlay-bg: rgba(0,0,0,0.4);
+
+  /* Dropdown / menu w sidebar */
+  --dropdown-bg: #2f3f50;
+  --dropdown-hover-shadow: rgba(0,0,0,0.5);
+
+  /* Akcje przy kliknięciu elementów */
+  --active-transform-scale: 0.97;
+
+  /* Inne kolory (przyszłe przyciski itp.) */
+  --button-primary-bg: #2c3e50;
+  --button-primary-hover: #34495e;
+  --button-text: #ffffff;
+  --border-color: #ccc;
+}

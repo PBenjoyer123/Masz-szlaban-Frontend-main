@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Zarządzanie Urządzeniami - Masz szlaban</title>
+  <link rel="stylesheet" href="/Shared/colors.css" />
+  <link rel="stylesheet" href="/Shared/layout.css" />
+  <link rel="stylesheet" href="/Shared/table.css" />
+<style>
+    #sidebar { z-index: 10000 !important; }
+  </style>
+
+</head>
+<body>
+  <div id="layout-header"></div>
+  <div id="layout-sidebar"></div> 
+
+  <main class="content">
+    
+    <div class="table-wrapper">
+      <button id="addDeviceBtn" class="add-btn">Dodaj urządzenie</button>
+      
+      <div class="table-container">
+        <table class="custom-table">
+          <thead>
+            <tr>
+              <th>Nazwa</th>
+              <th>Rodzaj</th>
+              <th>Adres</th>
+              <th style="width: 80px;">Opcje</th>
+            </tr>
+          </thead>
+<tbody id="devicesTableBody">
+</tbody>
+        </table>
+      </div>
+    </div>
+
+  </main>
+
+  <div id="deviceModal" class="modal hidden">
+    <div class="modal-content">
+      <h3 id="modalTitle">Dodaj urządzenie</h3>
+      <form id="deviceForm">
+        <input type="hidden" id="editIndex" value="-1">
+        
+        <div class="form-group">
+          <label for="devName">Nazwa:</label>
+          <input type="text" id="devName" required placeholder="np. gatus-1">
+        </div>
+
+        <div class="form-group">
+          <label for="devKind">Rodzaj:</label>
+          <select id="devKind" required>
+            <option value="in-gate">Brama wjazdowa</option>
+            <option value="out-gate">Brama wyjazdowa</option>
+            <option value="meter">Licznik</option>
+            <option value="other">Inne</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="devAddress">Adres:</label>
+          <input type="text" id="devAddress" required placeholder="np. 127.0.0.1:1234">
+        </div>
+
+        <div class="modal-buttons">
+          <button type="button" class=".options-dropdown button" id="closeModalBtn">Anuluj</button>
+          <button type="submit" class=".options-dropdown button">Zapisz</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="/Shared/shared-layout.js"></script> 
+  <script src="/Shared/table.js"></script>
+  <script src="/DeviceManage/device.js"></script> </body>
+
+</html>

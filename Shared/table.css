@@ -1,0 +1,194 @@
+/* Wrapper tabeli z przewijaniem */
+.table-wrapper {
+  position: relative;
+  margin: 20px;
+}
+
+/* 🚀 ZMIANA 1: DYNAMICZNE SKALOWANIE CZCIONKI PRZY UŻYCIU CLAMP() */
+/* Bazowy rozmiar czcionki (1rem) będzie się skalował dynamicznie:
+   Minimum: 14px (na małych ekranach)
+   Preferowana: 0.8vw (skalowanie zależne od szerokości ekranu)
+   Maksimum: 16px (na dużych ekranach) */
+html {
+    font-size: clamp(14px, 0.8vw, 16px);
+}
+
+/* Przyciski dodawania sticky nad tabelą */
+.add-btn {
+  position: sticky;
+  top: 0;
+  margin-bottom: 10px;
+  padding: 8px 16px;
+  background-color: var(--button-primary-bg);
+  color: var(--button-text);
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+  z-index: 2;
+  font-size: 0.9rem;
+}
+
+.add-btn:hover {
+  background-color: var(--button-primary-hover);
+}
+
+/* Kontener tabeli z przewijaniem */
+.table-container {
+  max-height: 400px;
+  overflow-y: auto;
+  /* ❗ Ważne: usuń overflow-x: auto, aby na desktopie był tylko scroll pionowy */
+  overflow-x: hidden; 
+  border: 1px solid var(--border-color);
+  border-radius: 5px;
+  background-color: var(--body-bg);
+}
+
+/* Styl tabeli */
+.custom-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.custom-table th, .custom-table td {
+  padding: 10px;
+  text-align: left;
+  border-bottom: 1px solid var(--border-color);
+  color: var(--body-text);
+  /* Rozmiar czcionki skaluje się dzięki rem/clamp() z html */
+  font-size: 0.875rem; 
+}
+
+.custom-table th {
+  background-color: var(--sidebar-bg-alt);
+  color: var(--sidebar-text);
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  font-size: 0.9rem;
+}
+
+/* Opcje w wierszu */
+.options-cell {
+  position: relative;
+}
+
+.options-menu {
+  cursor: pointer;
+  display: inline-block;
+  position: relative;
+  font-size: 1.125rem; 
+  color: var(--body-text);
+  padding: 5px;
+}
+
+.options-icon {
+  display: block;
+}
+
+.options-dropdown {
+  display: none;
+  position: absolute;
+  right: 0;
+  background-color: var(--sidebar-bg-alt);
+  border-radius: 5px;
+  overflow: hidden;
+  z-index: 9999;
+}
+
+.options-dropdown button {
+  display: block;
+  width: 100%;
+  padding: 8px 12px;
+  background: none;
+  border: none;
+  text-align: left;
+  cursor: pointer;
+  color: var(--sidebar-text);
+  font-size: 0.875rem;
+}
+
+.options-dropdown button:hover {
+  background-color: var(--dropdown-bg);
+  text-shadow: 1px 1px 2px var(--dropdown-hover-shadow);
+}
+
+/* Pokaż dropdown po kliknięciu */
+.options-menu.active .options-dropdown {
+  display: block;
+}
+
+/* Okienko dodawania nowego pojazdu */
+.modal {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background:var(--overlay-bg);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 5000;
+}
+
+.hidden {
+  display: none;
+}
+
+.modal-content {
+  background: var(--body-bg);
+  padding: 20px;
+  border-radius: 10px;
+  /* Użycie clamp() zapewnia, że zawartość okna modalnego jest czytelna na małych ekranach */
+  width: clamp(280px, 90vw, 400px); 
+}
+
+.modal-buttons {
+  margin-top: 15px;
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+}
+
+/*RESPONSYWNOŚĆ*/
+
+@media (max-width: 768px) {
+  .table-wrapper {
+    margin: 10px;
+  }
+
+  .table-container {
+    max-height: none;
+    overflow-y: visible;
+    overflow-x: auto; 
+    border: 1px solid var(--border-color);
+    border-radius: 0;
+  }
+
+  .custom-table {
+    width: 100%;
+    min-width: 600px; 
+    table-layout: auto; 
+  }
+  .custom-table th:nth-child(2),
+  .custom-table td:nth-child(2),
+  .custom-table th:nth-child(3),
+  .custom-table td:nth-child(3) {
+      display: table-cell; 
+  }
+
+  .add-btn {
+    width: 100%;
+    box-sizing: border-box;
+  }
+
+  .custom-table th, .custom-table td {
+      padding: 8px 5px;
+  }
+
+  .modal-content {
+    width: 90%;
+    max-width: 400px;
+    padding: 15px;
+  }
+}

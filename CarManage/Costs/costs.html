@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Taryfikator Parkingu</title>
+  
+  <link rel="stylesheet" href="/Shared/colors.css" />
+  <link rel="stylesheet" href="/Shared/layout.css" />
+  <link rel="stylesheet" href="/Shared/table.css" />
+  <link rel="stylesheet" href="/CarManage/Costs/costs.css" />
+<style>
+    #sidebar { z-index: 10000 !important; }
+  </style>
+
+</head>
+<body>
+  <div id="layout-header"></div>
+  <div id="layout-sidebar"></div>
+
+  <main class="content">
+    <div class="header-row">
+        <h2>Konfiguracja Taryfikatora</h2>
+        <button id="save-costs-btn" class="add-btn static-btn">Zapisz Zmiany</button>
+    </div>
+    
+    <p class="description">
+        Skonfiguruj reguły naliczania opłat dla wybranego dnia tygodnia.
+    </p>
+
+    <div class="tabs-container">
+        <div class="tabs-nav" id="tabs-nav"></div>
+
+        <form id="costs-form">
+            <div id="tabs-content"></div>
+        </form>
+    </div>
+
+  </main>
+
+  <script src="/Shared/shared-layout.js"></script>
+  <script src="/CarManage/Costs/costs.js"></script>
+</body>
+</html>

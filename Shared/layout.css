@@ -1,0 +1,164 @@
+/* Reset stylów */
+body, h1, h2, ul, li, p {
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: Arial, sans-serif;
+  background: var(--body-bg);
+  color: var(--body-text);
+  overflow-x: hidden;
+  font-size: clamp(14px, 0.9vw, 16px);
+}
+
+/* Pasek nagłówka */
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: var(--header-bg);
+  color: var(--header-text);
+  height: 60px;
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  box-shadow: 0 2px 5px var(--header-shadow);
+  z-index: 10;
+}
+
+/* Hamburger */
+.menu-btn {
+  position: absolute;
+  left: 15px;
+  font-size: 1.8rem;
+  background: none;
+  border: none;
+  color: var(--icon-color);
+  cursor: pointer;
+}
+
+/* Panel boczny */
+.sidebar {
+  position: fixed;
+  top: 0;
+  left: -250px; 
+  width: 250px;
+  height: 100%;
+  background-color: var(--sidebar-bg);
+  color: var(--sidebar-text);
+  transition: left 0.3s ease;
+  padding-top: 60px; 
+  z-index: 20;
+}
+
+.sidebar.active {
+  left: 0; 
+}
+
+.sidebar h2 {
+  margin-left: 20px;
+  font-size: 1.2rem;
+}
+
+.sidebar ul {
+  list-style: none;
+  margin-top: 20px;
+}
+
+.sidebar li {
+  padding: 0;
+  border-bottom: 1px solid var(--sidebar-border);
+  transition: transform 0.2s ease;
+}
+
+.sidebar > ul > li > a:hover {
+  /*background-color: rgba(0,0,0,0.2);*/
+  text-shadow: 6px 6px 8px var(--sidebar-hover-shadow);
+}
+
+.sidebar li:active {
+transform: scale(var(--active-transform-scale));
+  transition: transform 0.1s ease;
+}
+
+.sidebar > ul > li > a {
+  display: block;
+  width: 100%;
+  padding: 15px 20px;
+  box-sizing: border-box;
+  color: var(--sidebar-text);
+  text-decoration: none;
+  transition: text-shadow 0.2s ease;
+  font-size: 1rem;
+}
+
+
+/* Styl dla rozwijanego pod-menu */
+.dropdown-content {
+  display: none;
+  list-style: none;
+  padding-left: 0;
+  background-color: var(--sidebar-bg);
+  width: 100%;
+  transition: max-height 0.4s ease;
+}
+
+.sidebar .dropdown-content {
+  width: 100%;
+  background-color: var(--sidebar-bg-alt);
+}
+
+.dropdown.open .dropdown-content {
+  display: block;
+}
+
+.sidebar .dropdown-content li a {
+  display: block;
+  width: 100%;
+  padding: 15px 20px; 
+  box-sizing: border-box; 
+  color: var(--sidebar-text);
+  text-decoration: none;
+  transition: text-shadow 0.2s ease;
+  font-size: 0.9rem;
+}
+
+.sidebar .dropdown-content li a:hover {
+  text-shadow: 4px 4px 6px var(--dropdown-hover-shadow);
+}
+
+/* Styl dla przycisku rozwijania */
+.dropdown-btn {
+  display: block;
+  text-decoration: none;
+  color: inherit;
+}
+
+
+
+/* Przyciemnienie tła */
+#overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+ background: var(--overlay-bg);
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.3s ease;
+  z-index: 15;
+}
+
+#overlay.active {
+  opacity: 1;
+  visibility: visible;
+}
+
+/* Zawartość główna */
+.content {
+  margin-top: 80px;
+  padding: 20px;
+}

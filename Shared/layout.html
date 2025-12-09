@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Masz szlaban</title>
+  <link rel="stylesheet" href="colors.css" />
+  <link rel="stylesheet" href="layout.css" />
+</head>
+<body>
+  <!-- Pasek nagłówka -->
+  <header class="header">
+    <button id="menu-btn" class="menu-btn">&#9776;</button>
+    <h1>Masz szlaban</h1>
+  </header>
+
+  <!-- Panel boczny (ukryty domyślnie) -->
+  <nav id="sidebar" class="sidebar">
+    <h2>Panel obsługi</h2>
+<ul>
+    <li class="dropdown">
+      <a href="#" class="dropdown-btn">Zarządzaj samochodami</a>
+      <ul class="dropdown-content">
+        <li><a href="/CarManage/allow.html">Dozwolone</a></li>
+        <li><a href="/CarManage/deny.html">Zablokowane</a></li>
+      </ul>
+    </li>
+  <li><a href="/DeviceManage/device.html">Urządzenia</a></li>
+  <li><a href="actionY.html">Akcja y</a></li>
+</ul>
+  </nav>
+
+  <!-- Przyciemnienie tła -->
+  <div id="overlay" class="overlay"></div>
+
+  <!-- Główna zawartość -->
+  <main class="content">
+    <p>Witaj w systemie Masz szlaban.</p>
+  </main>
+
+  <script src="layout.js"></script>
+</body>
+</html>
